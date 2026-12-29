@@ -68,15 +68,15 @@ public class Account {
         Account localAccount = new Account();
         localAccount.username = this.username;
         localAccount.authType = AuthType.LOCAL;
+                localAccount.customSkinUrl = this.customSkinUrl;
         return localAccount;
     }
 
     public void save() throws IOException {
-        if(mSaveLocation == null) throw new RuntimeException("Not supposed to save ephemeral account");
+              if(mSaveLocation == null) throw new RuntimeException("Not supposed to save ephemeral account");
         FileUtils.ensureParentDirectory(mSaveLocation);
-        JSONUtils.writeToFile(mSaveLocation, this);
+        JSONUtils.writeToFile(mSaveLocation, this);          
     }
-
     public Account reload() {
         try {
             Account account = JSONUtils.readFromFile(mSaveLocation, Account.class);
