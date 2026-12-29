@@ -33,7 +33,7 @@ public class Account {
     public long expiresAt;
     private transient Bitmap mFaceCache;
         public String customSkinUrl;
-    private transient Bitmap mFaceCache;
+    
 
     protected Account() {}
 
