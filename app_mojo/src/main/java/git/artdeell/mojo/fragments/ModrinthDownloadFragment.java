@@ -49,6 +49,8 @@ public class ModrinthDownloadFragment extends Fragment {
              LinearLayout root = new LinearLayout(requireContext());
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(24, 24, 24, 24);
+                root.setBackgroundColor(0xFF121212);
+        root.setClickable(true);
         LinearLayout row = new LinearLayout(requireContext());
         searchBox = new EditText(requireContext());
         searchBox.setHint(type.equals("mod") ? "Cari mods..." : "Cari resourcepacks...");
