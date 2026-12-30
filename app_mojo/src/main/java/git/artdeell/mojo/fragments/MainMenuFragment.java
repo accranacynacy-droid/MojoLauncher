@@ -56,6 +56,7 @@ public class MainMenuFragment extends Fragment {
         Button mOpenDirectoryButton = view.findViewById(R.id.open_files_button);
         Button mDownloadModsButton = view.findViewById(R.id.download_mods_button); 
                 Button mDownloadResourcepacksButton = view.findViewById(R.id.download_resourcepacks_button);
+        Button mSkinButton = view.findViewById(R.id.skin_button);
         ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
         Button mPlayButton = view.findViewById(R.id.play_button);
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
@@ -74,7 +75,7 @@ public class MainMenuFragment extends Fragment {
                 mDownloadModsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), "https://modrinth.com/mods"));
 
                 mDownloadResourcepacksButton.setOnClickListener(v -> Tools.openURL(requireActivity(), "https://modrinth.com/resourcepacks"));
-
+mSkinButton.setOnClickListener(v -> Toast.makeText(requireContext(), "Skin", Toast.LENGTH_SHORT).show());
         mNewsButton.setOnLongClickListener((v)->{
             Tools.swapFragment(requireActivity(), GamepadMapperFragment.class, GamepadMapperFragment.TAG, null);
             return true;
