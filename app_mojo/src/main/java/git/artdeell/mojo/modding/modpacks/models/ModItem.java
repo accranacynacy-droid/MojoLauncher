@@ -8,10 +8,11 @@ public class ModItem extends ModSource {
     public String title;
     public String description;
     public String imageUrl;
-
+    public String type;
     public ModItem(int apiSource, String type, String id, String title, String description, String imageUrl) {
         this.apiSource = apiSource;
-        this.isModpack = isModpack;
+        this.type = type;
+this.isModpack = "MODPACK".equals(type);
         this.id = id;
         this.title = title;
         this.description = description;
