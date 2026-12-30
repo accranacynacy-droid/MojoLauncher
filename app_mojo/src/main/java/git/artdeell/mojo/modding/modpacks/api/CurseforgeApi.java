@@ -65,7 +65,7 @@ private static final int CURSEFORGE_SHADER_CLASS_ID = 6552;
 
         HashMap<String, Object> params = new HashMap<>();
         params.put("gameId", CURSEFORGE_MC_GAME_ID);
-        params.put("classId", searchFilters.isModpack ? CURSEFORGE_MODPACK_CLASS_ID : CURSEFORGE_MOD_CLASS_ID);
+        params.put("classId", searchFilters.type.name().equals("MODPACK") ? CURSEFORGE_MODPACK_CLASS_ID : searchFilters.type.name().equals("RESOURCEPACK") ? CURSEFORGE_RESOURCEPACK_CLASS_ID : searchFilters.type.name().equals("SHADER") ? CURSEFORGE_SHADER_CLASS_ID : CURSEFORGE_MOD_CLASS_ID);
         params.put("searchFilter", searchFilters.name);
         params.put("sortField", CURSEFORGE_SORT_RELEVANCY);
         params.put("sortOrder", "desc");
