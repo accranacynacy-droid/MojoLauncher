@@ -75,7 +75,7 @@ public class MainMenuFragment extends Fragment {
                 mDownloadModsButton.setOnClickListener(v -> { Bundle b = new Bundle(); b.putString("type", "mod"); Tools.swapFragment(requireActivity(), ModrinthDownloadFragment.class, TAG, b); });
         mSkinButton.setOnClickListener(v -> new SkinDialog().show(getChildFragmentManager(), "skin"));
 
-                        mDownloadResourcepacksButton.setOnClickListener(v -> { Bundle b = new Bundle(); b.putString("type", "resourcepack"); Tools.swapFragment(requireActivity(), SearchModFragment.class, TAG, b); });
+                mDownloadResourcepacksButton.setOnClickListener(v -> { Bundle b = new Bundle(); b.putString("type", "resourcepack"); Tools.swapFragment(requireActivity(), ModrinthDownloadFragment.class, TAG, b); });  
 
         mNewsButton.setOnLongClickListener((v)->{
             Tools.swapFragment(requireActivity(), GamepadMapperFragment.class, GamepadMapperFragment.TAG, null);
