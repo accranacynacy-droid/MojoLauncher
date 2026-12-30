@@ -69,6 +69,7 @@ public class SearchModFragment extends Fragment implements ModItemAdapter.Search
     private TextView mStatusTextView;
     private ColorStateList mDefaultTextColor;
     private ModpackApi modpackApi;
+        private Context mContext;
 
     private final SearchFilters mSearchFilters;
 
