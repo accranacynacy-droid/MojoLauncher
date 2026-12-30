@@ -24,4 +24,27 @@ String b="----Skin"+UUID.randomUUID();HttpURLConnection c=open(url,m,tok);
 c.setRequestProperty("Content-Type","multipart/form-data; boundary="+b);
 try(OutputStream o=c.getOutputStream()){
 if(model!=null){o.write(("--"+b+"\r\nContent-Disposition: form-data; name=\"variant\"\r\n\r\n"+model+"\r\n").getBytes(StandardCharsets.UTF_8));
-o.write(("--"
+o.write(("--""+b+"\r\nContent-Disposition: form-data; name=\"file\"; filename=\"skin.png\"\r\nContent-Type: image/png\r\n\r\n").getBytes(StandardCharsets.UTF_8));
+Files.copy(png.toPath(),o);
+o.write(("\r\n--"+b+"--\r\n").getBytes(StandardCharsets.UTF_8));
+}
+check(c);
+}
+static HttpURLConnection open(String m,String url,String tok)throws IOException{
+HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();
+c.setRequestMethod(m);c.setDoOutput(true);
+c.setRequestProperty("Authorization","Bearer "+tok);
+return c;
+}
+static void request(String m,String url,String tok,String body)throws IOException{
+HttpURLConnection c=open(m,url,tok);
+if(body!=null){c.setRequestProperty("Content-Type","application/json");
+try(OutputStream o=c.getOutputStream()){o.write(body.getBytes(StandardCharsets.UTF_8));}}
+else c.setDoOutput(false);
+check(c);
+}
+static void check(HttpURLConnection c)throws IOException{
+int code=c.getResponseCode();
+if(code<200||code>=300)throw new IOException("HTTP "+code);
+}
+}
