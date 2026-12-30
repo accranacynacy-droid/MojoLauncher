@@ -113,7 +113,14 @@ public class SearchModFragment extends Fragment implements ModItemAdapter.Search
     public SearchModFragment(){
         super(R.layout.fragment_mod_search);
         mSearchFilters = new SearchFilters();
-        mSearchFilters.isModpack = true;
+        
+    }
+    public static SearchModFragment newInstance(boolean isModpack) {
+    SearchModFragment fragment = new SearchModFragment();
+    android.os.Bundle args = new android.os.Bundle();
+    args.putBoolean("isModpack", isModpack);
+    fragment.setArguments(args);
+    return fragment;
     }
 
     @Override
