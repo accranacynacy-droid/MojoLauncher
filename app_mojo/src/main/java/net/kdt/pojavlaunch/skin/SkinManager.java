@@ -20,7 +20,7 @@ public static Path dir(String u){return Paths.get("/sdcard/Android/data/git.artd
 static void save(String u,String n,File s)throws IOException{Files.createDirectories(dir(u));Files.copy(s.toPath(),dir(u).resolve(n),StandardCopyOption.REPLACE_EXISTING);}
 static void saveText(String u,String n,String x)throws IOException{Files.createDirectories(dir(u));Files.write(dir(u).resolve(n),x.getBytes(StandardCharsets.UTF_8));}
 static void multipart(String m,String url,String tok,String model,File png)throws IOException{
-String b="----Skin"+UUID.randomUUID();HttpURLConnection c=open(url,m,tok);
+String b="----Mojo"+System.currentTimeMillis();HttpURLConnection c=open(m,url,tok);
 c.setRequestProperty("Content-Type","multipart/form-data; boundary="+b);
 try(OutputStream o=c.getOutputStream()){
 if(model!=null){o.write(("--"+b+"\r\nContent-Disposition: form-data; name=\"variant\"\r\n\r\n"+model+"\r\n").getBytes(StandardCharsets.UTF_8));}
