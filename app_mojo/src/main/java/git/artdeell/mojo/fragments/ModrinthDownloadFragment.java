@@ -102,3 +102,27 @@ public class ModrinthDownloadFragment extends Fragment {
                 .setPositiveButton("Download", (d, w) -> download(slugs.get(pos)))
                 .setNegativeButton("Batal", null).show();
     }
+        private void download(String slug) {
+        toast("Downloading...");
+        new Thread(() -> {
+            try {
+                JSONArray versions = new JSONArray(httpGet(
+                        "https://api.modrinth.com/v2/project/" + slug + "/version"));
+                JSONObject file = versions.getJSONObject(0)
+                        .getJSONArray("files").getJSONObject(0);
+                File dir = new File(gameDir(),
+                        type.equals("mod") ? "mods" : "resourcepacks");
+                if (!dir.exists()) dir.mkdirs();
+                File out = new File(dir, file.getString("filename"));
+                HttpURLConnection c = (HttpURLConnection)
+                        new URL(file.getString("url")).openConnection();
+                c.setRequestProperty("User-Agent", "MojoLauncher-Download");
+                try (InputStream in = c.getInputStream();
+                     FileOutputStream fos = new FileOutputStream(out)) {
+                    byte[] buf = new byte[8192]; int n;
+                    while ((n = in.read(buf)) > 0) fos.write(buf, 0, n);
+                }
+                toast("Selesai: " + out.getName());
+            } catch (Exception e) { toast("Gagal: " + e.getMessage()); }
+        }).start();
+        }
