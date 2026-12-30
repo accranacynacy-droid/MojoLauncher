@@ -72,7 +72,7 @@ public class MainMenuFragment extends Fragment {
         mShareLogsButton.setOnClickListener((v) -> shareLog(requireContext()));
 
         mOpenDirectoryButton.setOnClickListener((v)-> openGameDirectory(v.getContext()));
-                mDownloadModsButton.setOnClickListener(v -> { Bundle b = new Bundle(); b.putString("type", "mod"); Tools.swapFragment(requireActivity(), SearchModFragment.class, TAG, b); });
+                mDownloadModsButton.setOnClickListener(v -> { Bundle b = new Bundle(); b.putString("type", "mod"); Tools.swapFragment(requireActivity(), ModrinthDownloadFragment.class, TAG, b); });
         mSkinButton.setOnClickListener(v -> new SkinDialog().show(getChildFragmentManager(), "skin"));
 
                         mDownloadResourcepacksButton.setOnClickListener(v -> { Bundle b = new Bundle(); b.putString("type", "resourcepack"); Tools.swapFragment(requireActivity(), SearchModFragment.class, TAG, b); });
