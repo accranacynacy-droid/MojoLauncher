@@ -76,8 +76,12 @@ public class ModrinthDownloadFragment extends Fragment {
     private void search(String q) {
         new Thread(() -> {
             try {
-                String facets = URLEncoder.encode(
-                        "[[\"project_type:" + type + "\"]]", "UTF-8");
+                                String facets = URLEncoder.encode(
+                        type.equals("mod")
+                        ? "[[\"project_type:mod\"],[\"versions:1.21.11\"],[\"categories:fabric\"]]"
+                        : "[[\"project_type:" + type + "\"],[\"versions:1.21.11\"]]",
+                        "UTF-8");
+                    
                 JSONObject json = new JSONObject(httpGet(
                         "https://api.modrinth.com/v2/search?limit=30&facets=" + facets
                         + "&query=" + URLEncoder.encode(q, "UTF-8")));
