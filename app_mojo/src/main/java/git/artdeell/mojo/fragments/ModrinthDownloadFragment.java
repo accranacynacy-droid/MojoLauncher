@@ -46,3 +46,4 @@ public class ModrinthDownloadFragment extends Fragment {
     public View onCreateView(@NonNull android.view.LayoutInflater inflater,
             @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         if (getArguments() != null) type = getArguments().getString("type", "mod");
+             LinearLayout root = new LinearLayout(requireContext());
