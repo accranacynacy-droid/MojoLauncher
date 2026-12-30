@@ -46,6 +46,23 @@
         app:layout_constraintBottom_toBottomOf="@+id/search_mod_selected_mc_version_textview"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/search_mod_selected_mc_version_textview" />
+          <!-- Type filter -->
+    <TextView
+        android:id="@+id/search_mod_type_textview"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/padding_large"
+        android:text="Type"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/search_mod_selected_mc_version_textview" />
+
+    <Spinner
+        android:id="@+id/search_mod_type_spinner"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/search_mod_type_textview" />
 
     <!-- Apply -->
     <com.kdt.mcgui.MineButton
@@ -55,7 +72,7 @@
         android:text="@string/generic_apply"
         android:layout_marginVertical="@dimen/padding_large"
 
-        app:layout_constraintTop_toBottomOf="@id/search_mod_selected_mc_version_textview"
+                app:layout_constraintTop_toBottomOf="@id/search_mod_type_spinner"
         />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
