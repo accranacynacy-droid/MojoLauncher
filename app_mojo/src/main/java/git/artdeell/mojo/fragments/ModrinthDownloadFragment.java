@@ -114,8 +114,18 @@ public class ModrinthDownloadFragment extends Fragment {
             try {
                 JSONArray versions = new JSONArray(httpGet(
                         "https://api.modrinth.com/v2/project/" + slug + "/version"));
-                JSONObject file = versions.getJSONObject(0)
-                        .getJSONArray("files").getJSONObject(0);
+                                JSONObject version = null;
+                for (int i = 0; i < versions.length(); i++) {
+                    JSONObject v = versions.getJSONObject(i);
+                    if (v.getJSONArray("game_versions").toString().contains("\"1.21.11\"")
+                            && (!type.equals("mod")
+                            || v.getJSONArray("loaders").toString().contains("\"fabric\""))) {
+                        version = v;
+                        break;
+                    }
+                }
+                if (version == null) throw new Exception("Tidak ada versi 1.21.11 Fabric");
+                JSONObject file = version.getJSONArray("files").getJSONObject(0);
                 File dir = new File(gameDir(),
                         type.equals("mod") ? "mods" : "resourcepacks");
                 if (!dir.exists()) dir.mkdirs();
