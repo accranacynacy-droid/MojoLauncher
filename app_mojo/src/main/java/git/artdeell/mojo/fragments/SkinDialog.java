@@ -79,7 +79,7 @@ public class SkinDialog extends DialogFragment {
         return new AlertDialog.Builder(requireContext())
                 .setTitle("Skin")
                 .setView(layout)
-                .setPositiveButton("Import Skin", (d, w) -> pickSkin.launch("image/png"))
+                .        importButton.setOnClickListener(v -> pickSkin.launch(new String[]{"image/png"}));
                 .setNeutralButton("Hapus", (d, w) -> {
                     skinFile().delete();
                     Toast.makeText(requireContext(), "Skin dihapus", Toast.LENGTH_SHORT).show();
