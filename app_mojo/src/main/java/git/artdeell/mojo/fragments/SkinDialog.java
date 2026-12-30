@@ -108,7 +108,7 @@ public class SkinDialog extends DialogFragment {
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, fos);
             fos.close();
                         android.content.Context ctx = requireContext();
-            SkinInstaller.install(skinFile, (ok, msg) ->
+        SkinInstaller.install(out, (ok, msg) ->
                 new android.os.Handler(android.os.Looper.getMainLooper()).post(() ->
                     Toast.makeText(ctx, msg, Toast.LENGTH_LONG).show()));
 
