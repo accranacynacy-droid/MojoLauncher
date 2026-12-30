@@ -107,6 +107,10 @@ public class SkinDialog extends DialogFragment {
             FileOutputStream fos = new FileOutputStream(out);
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, fos);
             fos.close();
+                        android.content.Context ctx = requireContext();
+            SkinInstaller.install(skinFile, (ok, msg) ->
+                new android.os.Handler(android.os.Looper.getMainLooper()).post(() ->
+                    Toast.makeText(ctx, msg, Toast.LENGTH_LONG).show()));
 
             Toast.makeText(requireContext(), "Skin berhasil diimport", Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
