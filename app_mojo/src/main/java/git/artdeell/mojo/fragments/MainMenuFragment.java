@@ -76,7 +76,7 @@ public class MainMenuFragment extends Fragment {
         mSkinButton.setOnClickListener(v -> new SkinDialog().show(getChildFragmentManager(), "skin"));
 
                 mDownloadResourcepacksButton.setOnClickListener(v -> Tools.openURL(requireActivity(), "https://modrinth.com/resourcepacks"));
-mSkinButton.setOnClickListener(v -> Toast.makeText(requireContext(), "Skin", Toast.LENGTH_SHORT).show());
+
         mNewsButton.setOnLongClickListener((v)->{
             Tools.swapFragment(requireActivity(), GamepadMapperFragment.class, GamepadMapperFragment.TAG, null);
             return true;
