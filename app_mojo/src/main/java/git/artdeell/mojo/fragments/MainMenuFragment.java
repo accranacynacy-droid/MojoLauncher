@@ -73,6 +73,7 @@ public class MainMenuFragment extends Fragment {
 
         mOpenDirectoryButton.setOnClickListener((v)-> openGameDirectory(v.getContext()));
                 mDownloadModsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), "https://modrinth.com/mods"));
+        mSkinButton.setOnClickListener(v -> new SkinDialog().show(getChildFragmentManager(), "skin"));
 
                 mDownloadResourcepacksButton.setOnClickListener(v -> Tools.openURL(requireActivity(), "https://modrinth.com/resourcepacks"));
 mSkinButton.setOnClickListener(v -> Toast.makeText(requireContext(), "Skin", Toast.LENGTH_SHORT).show());
