@@ -33,7 +33,7 @@ public class SkinDialog extends DialogFragment {
         super.onCreate(savedInstanceState);
 
         pickSkin = registerForActivityResult(
-                new ActivityResultContracts.GetContent(),
+            new ActivityResultContracts.OpenDocument(),
                 uri -> {
                     if (uri != null) saveSkin(uri);
                 });
