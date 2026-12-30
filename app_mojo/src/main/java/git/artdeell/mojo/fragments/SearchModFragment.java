@@ -128,8 +128,7 @@ public class SearchModFragment extends Fragment implements ModItemAdapter.Search
 
     @Override
     public void onAttach(@NonNull Context context) {
-        super.onAttach(context);
-        if (getArguments() != null) mSearchFilters.type = getArguments().getBoolean("isModpack", true) ? ModType.MODPACK : ModType.MOD;
+                if (getArguments() != null) mSearchFilters.type = getArguments().getBoolean("isModpack", true) ? SearchFilters.Type.MODPACK : SearchFilters.Type.MOD;
         mContext = context;
         modpackApi = new CommonApi(context.getString(R.string.curseforge_api_key));
     }
