@@ -47,3 +47,58 @@ public class ModrinthDownloadFragment extends Fragment {
             @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         if (getArguments() != null) type = getArguments().getString("type", "mod");
              LinearLayout root = new LinearLayout(requireContext());
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setPadding(24, 24, 24, 24);
+        LinearLayout row = new LinearLayout(requireContext());
+        searchBox = new EditText(requireContext());
+        searchBox.setHint(type.equals("mod") ? "Cari mods..." : "Cari resourcepacks...");
+        searchBox.setSingleLine(true);
+        row.addView(searchBox, new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        Button btn = new Button(requireContext());
+        btn.setText("Cari");
+        btn.setOnClickListener(v -> search(searchBox.getText().toString()));
+        row.addView(btn);
+        root.addView(row);
+        ListView list = new ListView(requireContext());
+        adapter = new ArrayAdapter<>(requireContext(),
+                android.R.layout.simple_list_item_1, titles);
+        list.setAdapter(adapter);
+        list.setOnItemClickListener((p, v, pos, id) -> confirm(pos));
+        root.addView(list, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        search("");
+        return root;
+    }
+
+    private void search(String q) {
+        new Thread(() -> {
+            try {
+                String facets = URLEncoder.encode(
+                        "[[\"project_type:" + type + "\"]]", "UTF-8");
+                JSONObject json = new JSONObject(httpGet(
+                        "https://api.modrinth.com/v2/search?limit=30&facets=" + facets
+                        + "&query=" + URLEncoder.encode(q, "UTF-8")));
+                JSONArray hits = json.getJSONArray("hits");
+                List<String> t = new ArrayList<>(), s = new ArrayList<>();
+                for (int i = 0; i < hits.length(); i++) {
+                    JSONObject h = hits.getJSONObject(i);
+                    t.add(h.getString("title") + "\n" + h.optString("description"));
+                    s.add(h.getString("slug"));
+                }
+                requireActivity().runOnUiThread(() -> {
+                    titles.clear(); titles.addAll(t);
+                    slugs.clear(); slugs.addAll(s);
+                    adapter.notifyDataSetChanged();
+                });
+            } catch (Exception e) { toast("Gagal load: " + e.getMessage()); }
+        }).start();
+    }
+
+    private void confirm(int pos) {
+        new AlertDialog.Builder(requireContext())
+                .setTitle(titles.get(pos).split("\n")[0])
+                .setMessage("Download versi terbaru?")
+                .setPositiveButton("Download", (d, w) -> download(slugs.get(pos)))
+                .setNegativeButton("Batal", null).show();
+    }
