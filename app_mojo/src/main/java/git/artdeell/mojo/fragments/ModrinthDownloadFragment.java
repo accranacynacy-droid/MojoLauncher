@@ -126,3 +126,48 @@ public class ModrinthDownloadFragment extends Fragment {
             } catch (Exception e) { toast("Gagal: " + e.getMessage()); }
         }).start();
         }
+        private File gameDir() {
+        try {
+            Object inst = Class.forName("net.kdt.pojavlaunch.instances.Instances")
+                    .getMethod("loadSelectedInstance").invoke(null);
+            if (inst != null) {
+                for (String name : new String[]{"getGameDirectory","getGameDir",
+                        "getDirectory","getPath"}) {
+                    try {
+                        Object r = inst.getClass().getMethod(name).invoke(inst);
+                        if (r instanceof File) return (File) r;
+                        if (r instanceof String) return new File((String) r);
+                    } catch (Exception ignored) {}
+                }
+                for (String name : new String[]{"mInstanceRoot","instanceRoot","root"}) {
+                    try {
+                        Field f = inst.getClass().getDeclaredField(name);
+                        f.setAccessible(true);
+                        Object r = f.get(inst);
+                        if (r instanceof File) return new File((File) r, ".minecraft");
+                        if (r instanceof String) return new File((String) r, ".minecraft");
+                    } catch (Exception ignored) {}
+                }
+            }
+        } catch (Exception ignored) {}
+        return new File(requireContext().getExternalFilesDir(null), ".minecraft");
+    }
+
+    private String httpGet(String url) throws Exception {
+        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+        c.setRequestProperty("User-Agent", "MojoLauncher-Download");
+        StringBuilder sb = new StringBuilder();
+        try (BufferedReader br = new BufferedReader(
+                new InputStreamReader(c.getInputStream()))) {
+            String line;
+            while ((line = br.readLine()) != null) sb.append(line);
+        }
+        return sb.toString();
+    }
+
+    private void toast(String msg) {
+        if (getActivity() != null) requireActivity().runOnUiThread(() ->
+                Toast.makeText(requireContext(), msg, Toast.LENGTH_LONG).show());
+    }
+}
+    
