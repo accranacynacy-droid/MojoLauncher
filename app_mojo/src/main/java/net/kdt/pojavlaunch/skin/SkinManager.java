@@ -24,7 +24,7 @@ String b="----Skin"+UUID.randomUUID();HttpURLConnection c=open(url,m,tok);
 c.setRequestProperty("Content-Type","multipart/form-data; boundary="+b);
 try(OutputStream o=c.getOutputStream()){
 if(model!=null){o.write(("--"+b+"\r\nContent-Disposition: form-data; name=\"variant\"\r\n\r\n"+model+"\r\n").getBytes(StandardCharsets.UTF_8));
-o.write(("--""+b+"\r\nContent-Disposition: form-data; name=\"file\"; filename=\"skin.png\"\r\nContent-Type: image/png\r\n\r\n").getBytes(StandardCharsets.UTF_8));
+o.write(("--"+b+"\r\nContent-Disposition: form-data; name=\"file\"; filename=\"skin.png\"\r\nContent-Type: image/png\r\n\r\n").getBytes(StandardCharsets.UTF_8));
 Files.copy(png.toPath(),o);
 o.write(("\r\n--"+b+"--\r\n").getBytes(StandardCharsets.UTF_8));
 }
