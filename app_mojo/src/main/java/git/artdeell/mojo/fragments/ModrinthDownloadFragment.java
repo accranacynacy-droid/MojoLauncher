@@ -128,8 +128,8 @@ public class ModrinthDownloadFragment extends Fragment {
         }
         private File gameDir() {
         try {
-                 git.artdeell.mojo.instances.Instances
-                    .getMethod("loadSelectedInstance").invoke(null);
+              Object inst = Class.forName("git.artdeell.mojo.instances.Instances").getMethod("loadSelectedInstance").invoke(null);
+                    
             if (inst != null) {
                 for (String name : new String[]{"getGameDirectory","getGameDir",
                         "getDirectory","getPath"}) {
