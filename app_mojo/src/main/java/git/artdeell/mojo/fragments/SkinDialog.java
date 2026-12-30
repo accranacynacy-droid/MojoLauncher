@@ -24,7 +24,7 @@ import java.io.InputStream;
 
 public class SkinDialog extends DialogFragment {
 
-    private ActivityResultLauncher<String> pickSkin;
+    private ActivityResultLauncher<String[]> pickSkin;
     private ImageView preview;
     private TextView status;
 
